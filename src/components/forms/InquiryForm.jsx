@@ -21,7 +21,7 @@ const inputClass =
   'w-full rounded-xl border border-steel-200 bg-white px-4 py-3 text-ink-900 outline-none transition-all placeholder:text-ink-800/40 focus:border-accent focus:ring-2 focus:ring-accent/30';
 
 const InquiryForm = ({ submitLabel = 'Send Inquiry' }) => {
-  const [status, setStatus] = useState('idle'); // idle | error | sending | success
+  const [status, setStatus] = useState('idle'); // idle | error | failed | sending | success
   const [formData, setFormData] = useState(initialState);
 
   const handleChange = (e) =>
@@ -56,21 +56,29 @@ const InquiryForm = ({ submitLabel = 'Send Inquiry' }) => {
       'Additional Requirements': formData.requirements,
     };
 
-    try {
-      const res = await fetch('https://api.web3forms.com/submit', {
+    const send = (body) =>
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(body),
       });
+
+    // Copy goes to a second inbox; its failure shouldn't affect the visitor.
+    if (business.web3formsCopyKey) {
+      send({ ...payload, access_key: business.web3formsCopyKey }).catch(() => {});
+    }
+
+    try {
+      const res = await send(payload);
       const data = await res.json();
       if (data.success) {
         setStatus('success');
         setFormData(initialState);
       } else {
-        setStatus('error');
+        setStatus('failed');
       }
     } catch {
-      setStatus('error');
+      setStatus('failed');
     }
   };
 
@@ -113,6 +121,11 @@ const InquiryForm = ({ submitLabel = 'Send Inquiry' }) => {
         {status === 'error' && (
           <p className="flex items-center gap-2 text-sm text-red-600">
             <AlertCircle className="h-4 w-4" aria-hidden="true" /> Please fill all required fields and try again.
+          </p>
+        )}
+        {status === 'failed' && (
+          <p className="flex items-center gap-2 text-sm text-red-600">
+            <AlertCircle className="h-4 w-4" aria-hidden="true" /> Sorry, we couldn't send your inquiry right now. Please call or WhatsApp us at {business.phone}, or email {business.email}.
           </p>
         )}
         {status === 'success' && (

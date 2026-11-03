@@ -19,15 +19,17 @@ export const business = {
     region: 'Tamil Nadu',
     country: 'India',
     countryCode: 'IN',
-    postalCode: '642114',
+    postalCode: '642122',
   },
   geo: { lat: 10.6698669, lng: 77.0818273 },
-  hours: 'Monday - Saturday: 9:00 AM - 5:00 PM',
+  hours: 'Monday - Sunday: 9:30 AM - 5:00 PM',
   mapsShareUrl: 'https://share.google/E7CzVLaD94KBhXlP4',
   mapsEmbedUrl:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.486236772718!2d77.08182737480834!3d10.6698669894732!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8362677945d8b%3A0x6b80145260100f!2sPoolankinar%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1705384600000!5m2!1sen!2sin',
   // Paste your free key from https://web3forms.com (1 min, no backend needed).
   web3formsKey: 'ca056402-0231-4278-9560-786d9e23c717',
+  // Second free Web3Forms key registered to gowthamsurig@gmail.com — gets a copy of every enquiry.
+  web3formsCopyKey: '',
   // Fill these as you create them — they wire straight into footer + schema sameAs.
   social: {
     googleBusiness: '',
@@ -99,8 +101,8 @@ export const localBusinessSchema = {
   },
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-    opens: '09:00',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '09:30',
     closes: '17:00',
   },
 };
