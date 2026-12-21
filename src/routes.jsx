@@ -1,4 +1,6 @@
 import App from './App';
+import { ranges } from './config/ranges';
+import RangePage from './pages/RangePage';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
@@ -20,6 +22,8 @@ export const routes = [
       { path: 'contact', element: <ContactPage /> },
       { path: 'privacy-policy', element: <PrivacyPage /> },
       { path: 'terms', element: <TermsPage /> },
+      ...ranges.map((range) => ({ path: range.slug, element: <RangePage range={range} /> })),
+      { path: '404', element: <NotFoundPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

@@ -13,10 +13,10 @@ const contactCards = [
     lines: [
       business.name.toUpperCase(),
       `${business.address.line1},`,
-      `${business.address.line2}, ${business.address.region}, ${business.address.country}`,
+      `${business.address.line2}, ${business.address.city}, ${business.address.region} ${business.address.postalCode}, ${business.address.country}`,
     ],
   },
-  { icon: Phone, title: 'Phone', lines: [business.phone], href: `tel:${business.phoneRaw}` },
+  { icon: Phone, title: 'Phone', lines: [business.phone], href: `tel:+${business.phoneRaw}` },
   { icon: Mail, title: 'Email', lines: [business.email], href: `mailto:${business.email}` },
   { icon: Clock, title: 'Working Hours', lines: [business.hours] },
 ];
@@ -24,8 +24,8 @@ const contactCards = [
 const ContactPage = () => (
   <>
     <Seo
-      title="Contact Geopacks — Request a PET Packaging Quote"
-      description="Contact Geopacks for food-grade PET bottles, jars, caps, and preforms. Call +91 9751546565, email geopacks2015@gmail.com, or send an inquiry. Located in Poolankinar, Pollachi, Tamil Nadu."
+      title="Contact & Bulk PET Packaging Quotes | Pollachi"
+      description="Call +91 9751546565 or send a bulk enquiry to Geopacks in Pollachi. Include the container size, quantity and delivery PIN for a packaging quote."
       path="/contact"
       schema={breadcrumbSchema([
         { name: 'Home', path: '/' },
@@ -36,8 +36,8 @@ const ContactPage = () => (
     <PageHero
       kicker="Contact Us"
       breadcrumb="Contact"
-      title="Let us build your packaging solution"
-      subtitle="Tell us your requirement — product type, capacity, and quantity — and we'll respond with specifications and pricing."
+      title="Request a bulk packaging quote"
+      subtitle="Tell us what you pack, how many units you need and where to deliver. We confirm order terms for your chosen specification."
     />
 
     <section className="section-shell bg-white">
@@ -51,9 +51,9 @@ const ContactPage = () => (
                   <div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-accent/10 text-accent-dark">
                     <card.icon size={20} />
                   </div>
-                  <h3 className="mb-1.5 font-display text-lg font-bold text-ink-900">{card.title}</h3>
+                  <h2 className="mb-1.5 font-display text-lg font-bold text-ink-900">{card.title}</h2>
                   {card.lines.map((line) => (
-                    <p key={line} className="text-sm text-ink-800/70">
+                    <p key={line} className="break-words text-sm text-ink-800/70">
                       {line}
                     </p>
                   ))}
@@ -112,13 +112,13 @@ const ContactPage = () => (
         </div>
 
         {/* Form */}
-        <Reveal delay={0.1}>
-          <div className="rounded-3xl border border-steel-100 bg-steel-50 p-7 shadow-card md:p-9">
-            <h2 className="mb-1.5 font-display text-2xl font-bold text-ink-900">Send Inquiry</h2>
-            <p className="mb-6 text-sm text-ink-800/60">
-              Your message goes straight to {business.email}.
+        <Reveal id="enquiry" className="min-w-0 lg:order-none order-first">
+          <div className="rounded-3xl border border-steel-100 bg-steel-50 p-4 shadow-card sm:p-7">
+            <h2 className="mb-1.5 font-display text-2xl font-bold text-ink-900">Send enquiry</h2>
+            <p className="mb-6 break-words text-sm text-ink-800/75">
+              Prefer to contact us directly? <a className="font-semibold text-accent-dark underline" href={whatsappUrl()}>WhatsApp us</a> or email <a className="font-semibold text-accent-dark underline" href={'mailto:' + business.email}>{business.email}</a>.
             </p>
-            <InquiryForm submitLabel="Send Inquiry" />
+            <InquiryForm submitLabel="Send enquiry" />
           </div>
         </Reveal>
       </div>

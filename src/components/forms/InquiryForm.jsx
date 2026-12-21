@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { business } from '../../config/site';
+import { useLocation } from 'react-router-dom';
+import { quoteOptions, quoteSelection } from '../../config/ranges';
 
-const productTypes = ['PET Bottles', 'PET Preforms', 'PET Jars', 'Caps & Closures', 'Custom Design'];
-const products = ['200 ml Bottle', '300 ml Bottle', '500 ml Bottle', '1 Litre Bottle', '2 Litre Bottle'];
+const productTypes = [...new Set(Object.values(quoteOptions))];
 
 const initialState = {
   fullName: '',
@@ -18,19 +19,37 @@ const initialState = {
 };
 
 const inputClass =
-  'w-full rounded-xl border border-steel-200 bg-white px-4 py-3 text-ink-900 outline-none transition-all placeholder:text-ink-800/40 focus:border-accent focus:ring-2 focus:ring-accent/30';
+  'block w-full min-w-0 max-w-full mt-1 font-normal rounded-xl border border-steel-200 bg-white px-4 py-3 text-ink-900 outline-none transition-all placeholder:text-ink-800/60 focus:border-accent focus:ring-2 focus:ring-accent/30';
 
-const InquiryForm = ({ submitLabel = 'Send Inquiry' }) => {
+const InquiryForm = (props) => {
+  const { search } = useLocation();
+  return <QuoteForm key={search} search={search} {...props} />;
+};
+
+const QuoteForm = ({ submitLabel = 'Send enquiry', search }) => {
   const [status, setStatus] = useState('idle'); // idle | error | failed | sending | success
+  // A direct visit hydrates the generic static contact page. Apply query choices after hydration.
   const [formData, setFormData] = useState(initialState);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    setFormData({ ...initialState, ...quoteSelection(search) });
+    setReady(true);
+  }, [search]);
+  const products = Object.keys(quoteOptions).filter((label) => quoteOptions[label] === formData.productType);
 
-  const handleChange = (e) =>
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  const handleChange = ({ target: { name, value } }) => {
+    if (status !== 'sending') setStatus('idle');
+    setFormData((prev) => ({
+      ...prev, [name]: value,
+      ...(name === 'productType' ? { selectedProduct: '' } : {}),
+    }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const required = ['fullName', 'companyName', 'phone', 'email', 'productType', 'quantity', 'location', 'requirements'];
-    const firstMissing = required.find((f) => !formData[f]);
+    if (!ready || status === 'sending') return;
+    const required = ['companyName', 'phone', 'productType', 'quantity', 'location'];
+    const firstMissing = required.find((f) => !formData[f].trim());
     if (firstMissing) {
       setStatus('error');
       const el = e.currentTarget.querySelector(`[name="${firstMissing}"]`);
@@ -43,8 +62,8 @@ const InquiryForm = ({ submitLabel = 'Send Inquiry' }) => {
     const payload = {
       access_key: business.web3formsKey,
       subject: `Geopacks Inquiry — ${formData.productType}`,
-      from_name: `${formData.fullName} (${formData.companyName})`,
-      replyto: formData.email,
+      from_name: formData.companyName,
+      ...(formData.email && { replyto: formData.email }),
       'Full Name': formData.fullName,
       'Company Name': formData.companyName,
       'Phone Number': formData.phone,
@@ -71,9 +90,11 @@ const InquiryForm = ({ submitLabel = 'Send Inquiry' }) => {
     try {
       const res = await send(payload);
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         setStatus('success');
         setFormData(initialState);
+        // Analytics failures must never turn a delivered enquiry into a failed submission.
+        queueMicrotask(() => window.gtag?.('event', 'generate_lead', { product_type: formData.productType }));
       } else {
         setStatus('failed');
       }
@@ -85,37 +106,44 @@ const InquiryForm = ({ submitLabel = 'Send Inquiry' }) => {
   const sending = status === 'sending';
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        <input required name="fullName" autoComplete="name" value={formData.fullName} onChange={handleChange} placeholder="Full Name" className={inputClass} />
-        <input required name="companyName" autoComplete="organization" value={formData.companyName} onChange={handleChange} placeholder="Company Name" className={inputClass} />
-        <input required type="tel" inputMode="tel" name="phone" autoComplete="tel" value={formData.phone} onChange={handleChange} placeholder="Phone Number" className={inputClass} />
-        <input required type="email" inputMode="email" name="email" autoComplete="email" spellCheck={false} value={formData.email} onChange={handleChange} placeholder="Email Address" className={inputClass} />
-        <select required name="productType" value={formData.productType} onChange={handleChange} className={inputClass}>
-          <option value="">Select Product Type</option>
-          {productTypes.map((item) => (
-            <option key={item} value={item}>{item}</option>
-          ))}
-        </select>
-        <select name="selectedProduct" value={formData.selectedProduct} onChange={handleChange} className={inputClass}>
-          <option value="">Select Product (optional)</option>
-          {products.map((item) => (
-            <option key={item} value={item}>{item}</option>
-          ))}
-        </select>
-        <input required name="quantity" inputMode="numeric" value={formData.quantity} onChange={handleChange} placeholder="Quantity Required" className={inputClass} />
-        <input required name="location" autoComplete="address-level2" value={formData.location} onChange={handleChange} placeholder="Preferred Delivery Location" className={inputClass} />
-      </div>
-
-      <textarea
-        required
-        name="requirements"
-        value={formData.requirements}
-        onChange={handleChange}
-        rows={5}
-        placeholder="Additional Requirements"
-        className={inputClass}
-      />
+    <form method="post" onSubmit={handleSubmit} className="space-y-5">
+      <fieldset disabled={!ready || sending} className="grid min-w-0 grid-cols-1 gap-5 text-sm font-semibold text-ink-900 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+        <label className="min-w-0">Company or business name
+          <input required name="companyName" autoComplete="organization" value={formData.companyName} onChange={handleChange} className={inputClass} />
+        </label>
+        <label className="min-w-0">Phone number
+          <input required type="tel" inputMode="tel" name="phone" autoComplete="tel" minLength={7} maxLength={22} value={formData.phone} onChange={handleChange} className={inputClass} />
+        </label>
+        <label className="col-span-full min-w-0">Product type
+          <select required name="productType" value={formData.productType} onChange={handleChange} className={inputClass}>
+            <option value="">Choose a product</option>
+            {productTypes.map((item) => <option key={item}>{item}</option>)}
+          </select>
+        </label>
+        <label className="col-span-full min-w-0">Specification (optional)
+          <select name="selectedProduct" disabled={!formData.productType} value={formData.selectedProduct} onChange={handleChange} className={inputClass}>
+            <option value="">Help me choose</option>
+            {products.map((item) => <option key={item}>{item}</option>)}
+          </select>
+          {formData.selectedProduct && <span className="mt-2 block break-words text-sm font-medium text-accent-dark">{formData.selectedProduct}</span>}
+        </label>
+        <label className="min-w-0">Estimated quantity
+          <input required name="quantity" value={formData.quantity} onChange={handleChange} placeholder="Units per order" className={inputClass} />
+        </label>
+        <label className="min-w-0">Delivery town or PIN
+          <input required name="location" autoComplete="address-level2" value={formData.location} onChange={handleChange} className={inputClass} />
+        </label>
+        <label className="min-w-0">Your name (optional)
+          <input name="fullName" autoComplete="name" value={formData.fullName} onChange={handleChange} className={inputClass} />
+        </label>
+        <label className="min-w-0">Email (optional)
+          <input type="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} className={inputClass} />
+        </label>
+        <label className="col-span-full min-w-0">Other requirements (optional)
+          <textarea name="requirements" value={formData.requirements} onChange={handleChange} rows={3}
+            placeholder="Cap, filling temperature, sample request or delivery date" className={inputClass} />
+        </label>
+      </fieldset>
 
       <div aria-live="polite">
         {status === 'error' && (
@@ -135,7 +163,7 @@ const InquiryForm = ({ submitLabel = 'Send Inquiry' }) => {
         )}
       </div>
 
-      <button type="submit" disabled={sending} className="btn-accent w-full disabled:opacity-70 md:w-auto">
+      <button type="submit" disabled={!ready || sending} className="btn-accent w-full disabled:opacity-70 md:w-auto">
         {sending ? (
           <>
             <Loader2 className="h-5 w-5 animate-spin" /> Sending…

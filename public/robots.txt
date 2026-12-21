@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# AI crawlers — allowed for brand visibility in AI answers
+# Crawler preferences. Keep web search and model training controls independent.
 User-agent: GPTBot
 Allow: /
 User-agent: OAI-SearchBot
@@ -13,4 +13,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://geopacks.in/sitemap.xml
+Sitemap: https://www.geopacks.in/sitemap.xml

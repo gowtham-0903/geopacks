@@ -1,145 +1,70 @@
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Phone, ShieldCheck, Factory, Recycle, BadgeCheck } from 'lucide-react';
-import { videos } from '../../config/media';
+import { ArrowUpRight, Phone, ArrowRight } from 'lucide-react';
 import { business } from '../../config/site';
 import { counts } from '../../config/products';
-import { FloatingShapes, GridPattern } from '../ui/Decor';
+import { GridPattern } from '../ui/Decor';
 
-const EASE = [0.22, 1, 0.36, 1];
+// Schematic packaging outlines, deliberately independent of customer or factory photography.
+const PackagingIllustration = () => (
+  <svg viewBox="0 0 460 255" fill="none" aria-hidden="true" className="w-full text-accent-light">
+    <defs>
+      <linearGradient id="wall" x1="0" x2="1" y1="0" y2="0">
+        <stop stopColor="#9deee4" stopOpacity=".32" /><stop offset=".34" stopColor="white" stopOpacity=".06" />
+        <stop offset=".82" stopColor="#2bd4c0" stopOpacity=".18" /><stop offset="1" stopColor="#9deee4" stopOpacity=".38" />
+      </linearGradient>
+    </defs>
+    <g stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+      <path strokeDasharray="3 5" opacity=".45" d="M19 39h422M19 214h422M109 15v220M246 15v220M373 15v220" />
+      <path fill="url(#wall)" d="M91 44h36v19c0 17 32 19 32 49v89q0 13-13 13H72q-13 0-13-13v-89c0-30 32-32 32-49z" />
+      <path d="M59 110h100M59 119h100M59 177h100M59 186h100M59 195h100M87 57h44" />
+      <rect x="88" y="26" width="42" height="23" rx="4" fill="#1d8a82" />
+      <path fill="url(#wall)" d="M201 108h90v10q14 4 14 20v59q0 17-17 17h-84q-17 0-17-17v-59q0-16 14-20z" />
+      <rect x="195" y="91" width="102" height="21" rx="5" fill="#1d8a82" />
+      <path d="M188 135h116M187 195h118M187 189h118M196 105h100" />
+      <path fill="url(#wall)" d="M355 89h36v30l-3 12v67a15 16 0 0 1-30 0v-67l-3-12z" />
+      <path d="M351 98l44-4M351 106l44-4M351 114l44-4M350 119h46M365 135v62q0 8 8 8" />
+      <path stroke="white" opacity=".55" strokeWidth="3" strokeLinecap="round" d="M71 134v27M71 102q1-7 11-14M200 147v27" />
+    </g>
+    <g fill="currentColor" fontSize="12" textAnchor="middle" letterSpacing="2">
+      <text x="109" y="244">BOTTLE</text><text x="246" y="244">JAR</text><text x="373" y="244">PREFORM</text>
+    </g>
+  </svg>
+);
 
-const trustStrip = [
-  { icon: Factory, label: `Manufacturing since ${business.foundedYear}` },
-  { icon: ShieldCheck, label: '100% food-grade PET' },
-  { icon: BadgeCheck, label: 'Custom bottles & preforms' },
-  { icon: Recycle, label: 'Beverage, oil & dairy brands' },
-];
-
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
-};
-const item = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
-};
-
-const Hero = () => {
-  const reduce = useReducedMotion();
-
-  return (
-    <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink-900 pb-16 pt-32 text-white md:pt-36">
-      {/* Layered background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-ink-900 via-ink-800 to-ink-950" />
-      <div className="absolute inset-0 bg-mesh-ink" />
-      <GridPattern className="opacity-[0.05]" />
-      <FloatingShapes />
-      <div className="absolute right-0 top-0 h-full w-1/2 -skew-x-12 translate-x-24 rounded-l-[120px] bg-white/[0.03]" />
-
-      <div className="container-x relative z-10">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
-          <motion.div variants={container} initial="hidden" animate="show" className="max-w-2xl">
-            <motion.span
-              variants={item}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm font-semibold text-accent-bright backdrop-blur-sm"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-bright opacity-70" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-bright" />
-              </span>
-              Trusted PET packaging since {business.foundedYear}
-            </motion.span>
-
-            <motion.h1
-              variants={item}
-              className="mt-6 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl"
-            >
-              PET Bottle &amp; Jar
-              <br />
-              <span className="text-gradient">Manufacturer in Tamil Nadu</span>
-            </motion.h1>
-
-            <motion.p variants={item} className="mt-6 max-w-xl text-lg leading-relaxed text-steel-200">
-              Supplying food-grade PET bottles, jars, caps, closures and preforms for water,
-              beverage, edible oil, dairy and food businesses across India. Based in Pollachi,
-              Tamil Nadu — manufacturing since 2014.
-            </motion.p>
-
-            <motion.div variants={item} className="mt-8 flex flex-wrap gap-4">
-              <Link to="/contact" className="btn-accent">
-                Get a Quote <ArrowUpRight className="h-5 w-5" />
-              </Link>
-              <a
-                href={`tel:${business.phoneRaw}`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10"
-              >
-                <Phone className="h-4 w-4" /> {business.phone}
-              </a>
-            </motion.div>
-
-            <motion.div
-              variants={item}
-              className="mt-10 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-steel-200"
-            >
-              {trustStrip.map(({ icon: Icon, label }) => (
-                <div key={label} className="flex items-center gap-2">
-                  <Icon className="h-4 w-4 shrink-0 text-accent-bright" />
-                  {label}
-                </div>
-              ))}
-            </motion.div>
-          </motion.div>
-
-          {/* Video visual */}
-          <motion.div
-            initial={reduce ? false : { opacity: 0, scale: 0.94, y: 30 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: EASE, delay: 0.25 }}
-            className="relative"
-          >
-            <div className="group relative overflow-hidden rounded-3xl border border-white/15 shadow-lift">
-              <video
-                src={videos.heroBlowing}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label="PET bottle blow-moulding in the Geopacks facility"
-                className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" />
-
-              {/* Floating stat card */}
-              <motion.div
-                initial={reduce ? false : { opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.9, duration: 0.6, ease: EASE }}
-                className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-ink-900/70 px-5 py-4 backdrop-blur-md"
-              >
-                <div>
-                  <p className="text-2xl font-bold text-white">{counts.preforms}+</p>
-                  <p className="text-xs text-steel-300">Preform specs</p>
-                </div>
-                <div className="h-9 w-px bg-white/15" />
-                <div>
-                  <p className="text-2xl font-bold text-white">{counts.bottles}+</p>
-                  <p className="text-xs text-steel-300">Bottle variants</p>
-                </div>
-                <div className="h-9 w-px bg-white/15" />
-                <div>
-                  <p className="text-2xl font-bold text-white">10+</p>
-                  <p className="text-xs text-steel-300">Years expertise</p>
-                </div>
-              </motion.div>
-            </div>
-
-            <div className="absolute -bottom-8 -right-8 -z-10 h-40 w-40 rounded-full bg-accent/30 blur-3xl" />
-          </motion.div>
+const Hero = () => (
+  <section className="relative overflow-hidden bg-ink-900 bg-mesh-ink pb-16 pt-32 text-white md:pb-24 md:pt-44">
+    <GridPattern className="opacity-[0.05]" />
+    <div className="container-x relative grid items-center gap-10 lg:grid-cols-[1.15fr_1fr]">
+      <div>
+        <div className="kicker text-accent-light">Pollachi, India · Since {business.foundedYear}</div>
+        <h1 className="mt-6 max-w-2xl text-4xl font-extrabold leading-[1.1] text-white sm:text-5xl xl:text-6xl">
+          PET bottle &amp; jar manufacturer <span className="text-gradient">in Tamil Nadu</span>
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-steel-100">
+          Geopacks makes food-grade PET bottles, jars and preforms for water, juice, edible oil and food brands.
+          Compare sizes, weights and neck dimensions, then ask us about caps and delivery to Tamil Nadu or Kerala.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link to="/products" className="btn-accent">Compare products <ArrowUpRight size={19} /></Link>
+          <Link to="/contact#enquiry" className="btn-ghost">Get a bulk quote</Link>
         </div>
+        <a href={'tel:+' + business.phoneRaw} className="mt-6 inline-flex items-center gap-2 font-semibold text-accent-light">
+          <Phone size={16} /> {business.phone}
+        </a>
       </div>
-    </section>
-  );
-};
+      <div className="rounded-3xl border border-white/15 bg-white/[0.045] p-5 md:p-8">
+        <PackagingIllustration />
+        <div className="my-6 grid grid-cols-3 divide-x divide-white/20 border-y border-white/15 py-5 text-center">
+          {[[counts.bottles, 'Bottle variants'], [counts.jars, 'Jar formats'], [counts.preforms, 'Preform specs']].map(([value, label]) => (
+            <div key={label} className="px-1"><strong className="block text-2xl">{value}</strong><span className="text-xs text-steel-200 sm:text-sm">{label}</span></div>
+          ))}
+        </div>
+        <Link to="/pet-edible-oil-bottles" className="flex items-center justify-between gap-4 font-semibold text-accent-light">
+          Compare 500 ml oil bottle weights <ArrowRight className="shrink-0" size={19} />
+        </Link>
+      </div>
+    </div>
+  </section>
+);
 
 export default Hero;

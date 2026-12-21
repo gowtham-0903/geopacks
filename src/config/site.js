@@ -1,7 +1,7 @@
 // Central source of truth for business data, SEO, and structured data.
 // Update values here and they propagate to schema, meta tags, footer, and pages.
 
-export const SITE_URL = 'https://geopacks.in';
+export const SITE_URL = 'https://www.geopacks.in';
 
 export const business = {
   name: 'Geopacks',
@@ -39,70 +39,37 @@ export const business = {
   },
 };
 
-export const industries = [
-  'Packaged Drinking Water',
-  'Juice & Beverages',
-  'Edible Oil',
-  'Dairy & Ghee',
-  'Food Products',
-];
-
 export const whatsappUrl = (message = "Hi Geopacks, I'm interested in your products") =>
   `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;
 
-const fullAddress = `${business.address.line1}, ${business.address.line2}, ${business.address.city}, ${business.address.region}, ${business.address.country}`;
-
+// One stable identity for the business, contact details and manufacturing location.
 export const organizationSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': `${SITE_URL}/#organization`,
+  '@type': 'LocalBusiness',
+  '@id': SITE_URL + '/#organization',
   name: business.name,
-  legalName: business.legalName,
-  url: SITE_URL,
-  logo: `${SITE_URL}/logo.png`,
+  url: SITE_URL + '/',
+  logo: SITE_URL + '/android-chrome-512x512.png',
   foundingDate: String(business.foundedYear),
   email: business.email,
-  telephone: business.phone,
-  description:
-    'Geopacks manufactures food-grade PET bottles, jars, caps, and preforms for packaged water, juice, edible oil, and dairy industries since 2014.',
+  telephone: '+' + business.phoneRaw,
+  description: 'PET bottle, jar and preform manufacturer based in Pollachi, Tamil Nadu, India. Geopacks also supplies closures, custom moulding and printing.',
+  areaServed: ['Tamil Nadu', 'Kerala'].map((name) => ({ '@type': 'State', name })),
   address: {
     '@type': 'PostalAddress',
-    streetAddress: `${business.address.line1}, ${business.address.line2}`,
+    streetAddress: business.address.line1 + ', ' + business.address.line2,
     addressLocality: business.address.city,
     addressRegion: business.address.region,
     postalCode: business.address.postalCode,
     addressCountry: business.address.countryCode,
   },
-  sameAs: Object.values(business.social).filter(Boolean),
-};
-
-export const localBusinessSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Manufacturer',
-  '@id': `${SITE_URL}/#localbusiness`,
-  name: business.name,
-  image: `${SITE_URL}/logo.png`,
-  url: SITE_URL,
-  telephone: business.phone,
-  email: business.email,
-  priceRange: '₹₹',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: fullAddress,
-    addressLocality: business.address.city,
-    addressRegion: business.address.region,
-    postalCode: business.address.postalCode,
-    addressCountry: business.address.countryCode,
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: business.geo.lat,
-    longitude: business.geo.lng,
-  },
+  hasMap: business.mapsShareUrl,
+  geo: { '@type': 'GeoCoordinates', latitude: business.geo.lat, longitude: business.geo.lng },
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
     opens: '09:30',
     closes: '17:00',
   },
+  sameAs: Object.values(business.social).filter(Boolean),
 };

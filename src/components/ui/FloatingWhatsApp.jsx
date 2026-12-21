@@ -1,3 +1,5 @@
+import { useLocation } from 'react-router-dom';
+import { rangeBySlug } from '../../config/ranges';
 import { whatsappUrl } from '../../config/site';
 
 const WhatsAppIcon = ({ size = 30 }) => (
@@ -6,22 +8,27 @@ const WhatsAppIcon = ({ size = 30 }) => (
   </svg>
 );
 
-const FloatingWhatsApp = () => (
-  <a
-    href={whatsappUrl()}
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Chat with Geopacks on WhatsApp"
-    className="group fixed bottom-6 right-6 z-50 flex items-center justify-center"
-  >
-    <span className="absolute inset-0 animate-pulse-ring rounded-full bg-[#25D366]" aria-hidden="true" />
-    <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lift transition-transform duration-300 group-hover:scale-110">
-      <WhatsAppIcon />
-    </span>
-    <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-lg bg-ink-900 px-3 py-1.5 text-sm font-medium text-white opacity-0 shadow-md transition-opacity duration-300 group-hover:opacity-100">
-      Chat with us
-    </span>
-  </a>
-);
+const FloatingWhatsApp = () => {
+  const { pathname } = useLocation();
+  const range = rangeBySlug[pathname.slice(1)];
+  const message = range ? `Hi Geopacks, I need a quote for ${range.name}. Size: __. Quantity: __. Delivery PIN: __.` : undefined;
+  return (
+    <a
+      href={whatsappUrl(message)}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with Geopacks on WhatsApp"
+      className="group fixed bottom-4 right-3 z-50 flex items-center justify-center sm:bottom-6 sm:right-6"
+    >
+      <span className="absolute inset-0 animate-pulse-ring rounded-full bg-[#25D366]" aria-hidden="true" />
+      <span className="relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lift transition-transform duration-300 group-hover:scale-110">
+        <WhatsAppIcon />
+      </span>
+      <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-lg bg-ink-900 px-3 py-1.5 text-sm font-medium text-white opacity-0 shadow-md transition-opacity duration-300 group-hover:opacity-100">
+        Chat with us
+      </span>
+    </a>
+  );
+};
 
 export default FloatingWhatsApp;
