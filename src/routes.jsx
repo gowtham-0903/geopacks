@@ -4,6 +4,7 @@ import RangePage from './pages/RangePage';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
+import GalleryPage from './pages/GalleryPage';
 import ProductsPage from './pages/ProductsPage';
 import ContactPage from './pages/ContactPage';
 import PrivacyPage from './pages/PrivacyPage';
@@ -18,6 +19,7 @@ export const routes = [
       { index: true, element: <HomePage /> },
       { path: 'about', element: <AboutPage /> },
       { path: 'services', element: <ServicesPage /> },
+      { path: 'gallery', element: <GalleryPage /> },
       { path: 'products', element: <ProductsPage /> },
       { path: 'contact', element: <ContactPage /> },
       { path: 'privacy-policy', element: <PrivacyPage /> },

@@ -2,10 +2,10 @@ import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { FloatingShapes, GridPattern } from '../ui/Decor';
 
-const PageHero = ({ kicker, title, subtitle, breadcrumb }) => (
+const PageHero = ({ kicker, title, subtitle, breadcrumb, showShapes = true }) => (
   <section className="relative overflow-hidden bg-ink-900 bg-mesh-ink pb-12 pt-32 text-white md:pb-16 md:pt-36">
     <GridPattern className="opacity-[0.05]" />
-    <FloatingShapes />
+    {showShapes && <FloatingShapes />}
     <div className="container-x relative">
       {breadcrumb && (
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-steel-200">

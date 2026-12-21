@@ -30,3 +30,6 @@ src/assets/process-video.mp4
 # Raw working-asset folders (not part of the build)
 stock images/
 CLIENT LOGOS/
+
+# Generated WebP previews, recreated on dev and build
+/public/pack-gallery/
