@@ -31,6 +31,7 @@ try {
       element.dispatchEvent(new window.Event(element.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));
     });
   };
+  const chat = () => new URL(document.querySelector('form a[href^="https://wa.me/"]').href).searchParams.get('text');
   const submit = () => act(async () => {
     document.querySelector('form').dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
   });
@@ -43,6 +44,7 @@ try {
     await mount(quotePath(type, label));
     assert.equal(field('productType').value, type);
     assert.equal(field('selectedProduct').value, label);
+    assert(chat().includes(label));
   }
   await change('productType', 'PET Jars');
   assert.equal(field('selectedProduct').value, '');
@@ -55,6 +57,8 @@ try {
   await change('phone', '0000000000');
   await change('quantity', 'Trial quantity');
   await change('location', 'Pollachi');
+  assert(chat().includes(jar));
+  assert(!/Local test|0000000000|Trial quantity|Pollachi/.test(chat()));
   await submit();
   assert.equal(calls[0]['Selected Product'], jar);
   assert.equal(events.length, 0);

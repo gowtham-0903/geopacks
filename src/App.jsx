@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
-import FloatingWhatsApp from './components/ui/FloatingWhatsApp';
 import ScrollProgress from './components/ui/ScrollProgress';
 
 function App() {
@@ -25,7 +24,6 @@ function App() {
       <Navbar />
       <main className="min-w-0 flex-1"><Outlet /></main>
       <Footer />
-      <FloatingWhatsApp />
     </div>
   );
 }

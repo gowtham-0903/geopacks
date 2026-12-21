@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion as Motion } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
+import FloatingWhatsApp from '../ui/FloatingWhatsApp';
 import logo from '../../assets/logo.png';
 import { rangeBySlug } from '../../config/ranges';
 
@@ -73,22 +74,22 @@ const Navbar = () => {
           ))}
         </div>
 
-        <div className="hidden lg:block">
-          <Link to="/contact#enquiry" className="btn-accent !py-2.5 !text-sm">
+        <div className="flex items-center gap-1 lg:gap-3">
+          <FloatingWhatsApp />
+          <Link to="/contact#enquiry" className="btn-accent !hidden lg:!inline-flex !py-2.5 !text-sm">
             Get a Quote
             <ArrowUpRight className="h-4 w-4" />
           </Link>
+          <button
+            type="button"
+            onClick={() => setIsOpen((v) => !v)}
+            className={`rounded-lg p-2 lg:hidden ${scrolled ? 'text-ink-800' : 'text-white'}`}
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <X size={26} /> : <Menu size={26} />}
+          </button>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setIsOpen((v) => !v)}
-          className={`rounded-lg p-2 lg:hidden ${scrolled ? 'text-ink-800' : 'text-white'}`}
-          aria-label={isOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={isOpen}
-        >
-          {isOpen ? <X size={26} /> : <Menu size={26} />}
-        </button>
       </nav>
 
       <AnimatePresence>

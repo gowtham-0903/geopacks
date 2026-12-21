@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
-import { business } from '../../config/site';
+import { business, whatsappUrl } from '../../config/site';
 import { useLocation } from 'react-router-dom';
 import { quoteOptions, quoteSelection } from '../../config/ranges';
 
@@ -104,9 +104,14 @@ const QuoteForm = ({ submitLabel = 'Send enquiry', search }) => {
   };
 
   const sending = status === 'sending';
+  const pack = formData.selectedProduct || formData.productType;
+  const chat = whatsappUrl(pack ? `Hi Geopacks, I need a quote for ${pack}. Quantity: __. Delivery PIN: __.` : undefined);
 
   return (
     <form method="post" onSubmit={handleSubmit} className="space-y-5">
+      <p className="break-words text-sm text-ink-800/75">
+        Prefer to contact us directly? <a className="font-semibold text-accent-dark underline" href={chat} target="_blank" rel="noopener noreferrer">WhatsApp us</a> or email <a className="font-semibold text-accent-dark underline" href={'mailto:' + business.email}>{business.email}</a>.
+      </p>
       <fieldset disabled={!ready || sending} className="grid min-w-0 grid-cols-1 gap-5 text-sm font-semibold text-ink-900 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         <label className="min-w-0">Company or business name
           <input required name="companyName" autoComplete="organization" value={formData.companyName} onChange={handleChange} className={inputClass} />

@@ -115,9 +115,6 @@ const ContactPage = () => (
         <Reveal id="enquiry" className="min-w-0 lg:order-none order-first">
           <div className="rounded-3xl border border-steel-100 bg-steel-50 p-4 shadow-card sm:p-7">
             <h2 className="mb-1.5 font-display text-2xl font-bold text-ink-900">Send enquiry</h2>
-            <p className="mb-6 break-words text-sm text-ink-800/75">
-              Prefer to contact us directly? <a className="font-semibold text-accent-dark underline" href={whatsappUrl()}>WhatsApp us</a> or email <a className="font-semibold text-accent-dark underline" href={'mailto:' + business.email}>{business.email}</a>.
-            </p>
             <InquiryForm submitLabel="Send enquiry" />
           </div>
         </Reveal>
