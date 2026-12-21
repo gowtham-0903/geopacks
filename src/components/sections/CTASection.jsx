@@ -5,8 +5,8 @@ import { Reveal } from '../ui/Motion';
 import { business, whatsappUrl } from '../../config/site';
 
 const CTASection = ({
-  title = 'Request a Quote from Geopacks Today',
-  subtitle = 'If you are looking for a PET bottle supplier or PET jar supplier for your business, contact Geopacks to discuss your requirements.',
+  title = 'Request a PET packaging quote',
+  subtitle = 'Share the pack size, quantity and delivery PIN. We’ll confirm specifications, pricing and dispatch options.',
 }) => (
   <section className="section-shell relative overflow-hidden bg-ink-900 text-white">
     <div className="absolute inset-0 bg-mesh-ink" />
@@ -19,7 +19,7 @@ const CTASection = ({
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-steel-200">{subtitle}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-6 text-sm text-steel-300">
-          <a href={`tel:${business.phoneRaw}`} className="flex items-center gap-2 hover:text-white">
+          <a href={`tel:+${business.phoneRaw}`} className="flex items-center gap-2 hover:text-white">
             <Phone className="h-4 w-4 text-accent-bright" /> {business.phone}
           </a>
           <a href={`mailto:${business.email}`} className="flex items-center gap-2 hover:text-white">
@@ -31,7 +31,7 @@ const CTASection = ({
           </span>
         </div>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <Link to="/contact" className="btn-accent">
+          <Link to="/contact#enquiry" className="btn-accent">
             Request a Quote <ArrowUpRight className="h-5 w-5" />
           </Link>
           <a

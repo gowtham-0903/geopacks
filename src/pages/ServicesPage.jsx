@@ -19,53 +19,67 @@ import { breadcrumbSchema } from '../config/schema';
 const serviceItems = [
   {
     icon: Box,
+    href: '/products',
+    label: 'See bottle sizes',
     title: 'PET Bottle Manufacturing',
-    desc: 'High-quality PET bottles in multiple sizes and shapes for beverages, oils, and dairy products.',
+    desc: 'Compare round bottles from 200 ml to 2 litres for water, juice and edible oil.',
   },
   {
     icon: Package,
+    href: '/pet-preforms',
+    label: 'Compare preforms',
     title: 'PET Preforms',
-    desc: 'Precision-engineered preforms designed for strength, clarity, and optimal blowing performance.',
+    desc: 'Select by weight and neck finish for water, juice, carbonated drinks and jars.',
   },
   {
     icon: Droplet,
+    href: '/pet-ghee-jars',
+    label: 'View jars',
     title: 'PET Jars',
     desc: 'Wide-mouth jars ideal for food products such as pickles, powders, and pastes.',
   },
   {
     icon: Layers,
+    href: '/pet-caps-closures',
+    label: 'Check cap fit',
     title: 'Caps & Closures',
-    desc: 'Durable and tamper-proof caps available in various sizes and colors.',
+    desc: 'Check the thread, liner, seal and cap colour against your current container.',
   },
   {
     icon: Settings,
-    title: 'Custom Molding',
+    href: '/custom-pet-bottles',
+    label: 'Plan a mould',
+    title: 'Custom moulding',
     desc: 'Custom bottle shapes developed and tailored to your brand and filling requirements.',
   },
   {
     icon: Printer,
+    href: '/custom-pet-bottles',
+    label: 'Plan artwork',
     title: 'Printing Services',
     desc: 'Branding solutions including screen and offset printing for product identity.',
   },
   {
     icon: Truck,
+    href: '/contact#enquiry',
+    label: 'Ask about freight',
     title: 'Logistics & Delivery',
-    desc: 'Safe and timely delivery with proper packaging to ensure product integrity.',
+    desc: 'Share your delivery PIN and dispatch frequency to check freight and lead time.',
   },
 ];
 
 const workflow = [
   { step: '01', title: 'Requirement', desc: 'Share product type, capacity, and quantity.' },
-  { step: '02', title: 'Design & Mold', desc: 'We engineer the preform and bottle for your line.' },
-  { step: '03', title: 'Production', desc: 'Consistent, food-grade batches at scale.' },
-  { step: '04', title: 'Delivery', desc: 'Securely packed and delivered on schedule.' },
+  { step: '02', title: 'Specification', desc: 'Agree on shape, weight, closure and any tooling needed.' },
+  { step: '03', title: 'Production', desc: 'Confirm the agreed specification and production schedule.' },
+  { step: '04', title: 'Delivery', desc: 'Check the packing method, destination and dispatch date.' },
 ];
 
 const ServicesPage = () => (
   <>
     <Seo
-      title="Our Services — Complete PET Packaging Solutions"
-      description="Geopacks offers PET bottle manufacturing, preforms, jars, caps & closures, custom molding, printing, and logistics — complete food-grade PET packaging solutions under one roof."
+      title="PET Manufacturing, Moulding & Printing Services"
+      description="Plan PET bottle and jar manufacturing, preform sourcing, cap selection and printing with Geopacks. Check custom mould and delivery requirements."
       path="/services"
       schema={breadcrumbSchema([
         { name: 'Home', path: '/' },
@@ -76,8 +90,8 @@ const ServicesPage = () => (
     <PageHero
       kicker="Our Services"
       breadcrumb="Services"
-      title="Complete PET packaging solutions under one roof"
-      subtitle="From preform to printed bottle — every step of your packaging handled by one trusted manufacturer."
+      title="PET manufacturing and printing services"
+      subtitle="Choose a standard container, discuss a custom mould or plan a change to your existing bottle, cap or printed artwork."
     />
 
     <section className="section-shell bg-white">
@@ -94,8 +108,11 @@ const ServicesPage = () => (
                     {String(i + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <h3 className="mb-2 font-display text-xl font-bold text-ink-900">{service.title}</h3>
-                <p className="flex-1 text-ink-800/65">{service.desc}</p>
+                <h2 className="mb-2 font-display text-xl font-bold text-ink-900">{service.title}</h2>
+                <p className="flex-1 text-ink-800/75">{service.desc}</p>
+                <Link to={service.href} className="mt-4 inline-flex items-center gap-2 font-bold text-accent-dark">
+                  {service.label} <ArrowUpRight size={16} />
+                </Link>
               </div>
             </StaggerItem>
           ))}
@@ -113,7 +130,7 @@ const ServicesPage = () => (
           {workflow.map((w) => (
             <StaggerItem key={w.step}>
               <div className="relative h-full rounded-2xl border border-steel-100 bg-white p-7 shadow-sm">
-                <span className="font-display text-4xl font-extrabold text-gradient">{w.step}</span>
+                <span className="font-display text-4xl font-extrabold text-accent-dark">{w.step}</span>
                 <h3 className="mt-3 font-display text-lg font-bold text-ink-900">{w.title}</h3>
                 <p className="mt-2 text-sm text-ink-800/65">{w.desc}</p>
               </div>

@@ -13,7 +13,7 @@ const ClientMarquee = () => (
         >
           <img
             src={client.src}
-            alt={`${client.name} — Geopacks client`}
+            alt={i < clients.length && client.name !== 'Geopacks client brand' ? client.name : ''}
             loading="lazy"
             className="max-h-full max-w-full object-contain opacity-80 transition-opacity duration-300 hover:opacity-100"
           />

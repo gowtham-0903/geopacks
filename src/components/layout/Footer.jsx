@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import RouteLink from '../ui/RouteLink';
 import { MeshGlow, GridPattern } from '../ui/Decor';
 import logo from '../../assets/logo.png';
+import { ranges } from '../../config/ranges';
 import { business } from '../../config/site';
 
 const quickLinks = [
@@ -11,14 +12,6 @@ const quickLinks = [
   { name: 'Services', href: '/services' },
   { name: 'Products', href: '/products' },
   { name: 'Contact Us', href: '/contact' },
-];
-
-const productLinks = [
-  'PET Bottles',
-  'PET Jars',
-  'PET Preforms',
-  'Caps & Closures',
-  'Custom Designs',
 ];
 
 const socials = [
@@ -42,20 +35,20 @@ const Footer = () => {
           <img src={logo} alt="Geopacks logo" className="h-12 w-auto object-contain " />
           <p className="mt-5 max-w-sm leading-relaxed text-steel-300">
             {business.name} - manufacturing food-grade PET bottles, jars, caps, and preforms since{' '}
-            {business.foundedYear}. Trusted by water, juice, edible oil, and dairy brands across India.
+            {business.foundedYear}. Based in Pollachi, Tamil Nadu, India.
           </p>
           {activeSocials.length > 0 && (
             <div className="mt-6 flex gap-3">
-              {activeSocials.map(({ key, label, Icon }) => (
+              {activeSocials.map((social) => (
                 <a
-                  key={key}
-                  href={business.social[key]}
+                  key={social.key}
+                  href={business.social[social.key]}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={label}
+                  aria-label={social.label}
                   className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-steel-200 transition-colors hover:border-accent-bright/50 hover:bg-accent/15 hover:text-white"
                 >
-                  <Icon size={18} />
+                  <social.Icon size={18} />
                 </a>
               ))}
             </div>
@@ -82,14 +75,14 @@ const Footer = () => {
         <div className="lg:col-span-3">
           <h3 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">Products</h3>
           <ul className="space-y-3">
-            {productLinks.map((item) => (
-              <li key={item}>
+            {ranges.map((item) => (
+              <li key={item.slug}>
                 <RouteLink
-                  to="/products"
+                  to={'/' + item.slug}
                   className="group inline-flex items-center gap-2 text-steel-300 transition-colors hover:text-accent-bright"
                 >
                   <span className="h-1 w-1 rounded-full bg-accent transition-all group-hover:w-3" />
-                  {item}
+                  {item.name}
                 </RouteLink>
               </li>
             ))}
@@ -103,12 +96,12 @@ const Footer = () => {
               <MapPin className="mt-0.5 shrink-0 text-accent-bright" size={18} />
               <span>
                 {business.address.line1}, {business.address.line2}, {business.address.city},{' '}
-                {business.address.region}, {business.address.country}
+                {business.address.region} {business.address.postalCode}, {business.address.country}
               </span>
             </li>
             <li className="flex items-center gap-3">
               <Phone className="shrink-0 text-accent-bright" size={18} />
-              <a href={`tel:${business.phoneRaw}`} className="hover:text-white">
+              <a href={`tel:+${business.phoneRaw}`} className="hover:text-white">
                 {business.phone}
               </a>
             </li>

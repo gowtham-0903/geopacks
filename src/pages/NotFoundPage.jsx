@@ -5,7 +5,7 @@ import { FloatingShapes, GridPattern } from '../components/ui/Decor';
 
 const NotFoundPage = () => (
   <>
-    <Seo title="Page Not Found" description="The page you requested could not be found." path="/404" />
+    <Seo noIndex title="Page Not Found" description="The page you requested could not be found." path="/404" />
     <section className="relative flex min-h-[80svh] items-center overflow-hidden bg-ink-900 text-white">
       <div className="absolute inset-0 bg-mesh-ink" />
       <GridPattern className="opacity-[0.05]" />

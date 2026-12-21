@@ -77,7 +77,7 @@
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 font-semibold text-white shadow-glow transition-all duration-300 hover:bg-accent-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent-dark px-6 py-3 font-semibold text-white shadow-glow transition-all duration-300 hover:bg-ink-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright focus-visible:ring-offset-2;
   }
 
   .btn-ghost {
@@ -127,4 +127,15 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Long catalogue labels should wrap within the quotation panel on phones. */
+.specs th, .specs td {
+  padding: .65rem .9rem;
+}
+@media (max-width: 639px) {
+  .specs { font-size: .75rem; line-height: 1.35; }
+  .specs th, .specs td { padding: .55rem .28rem; overflow-wrap: anywhere; }
+  .specs th[scope="row"] { max-width: 6.25rem; }
+  .specs td:last-child { white-space: nowrap; }
 }
