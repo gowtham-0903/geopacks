@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowDown, Expand, MessageCircle, X } from 'lucide-react';
-import photos from 'virtual:geopacks-photos';
+import media from 'virtual:geopacks-photos';
 import Seo from '../components/seo/Seo';
 import PackagingCard from '../components/sections/PackagingCard';
 import PageHero from '../components/sections/PageHero';
 import ProcessVideo from '../components/ui/ProcessVideo';
 import { SITE_URL, whatsappUrl } from '../config/site';
 import { breadcrumbSchema } from '../config/schema';
+
+const photos = media.filter(photo => !['GP-C86F74', 'GP-8A8BE5'].includes(photo.code));
 
 const gallery = {
   '@context': 'https://schema.org',
@@ -78,16 +80,16 @@ export default function GalleryPage() {
   const [index, setIndex] = useState(null);
   return (
     <>
-      <Seo title="PET Bottle Photo Gallery & Packaging Videos" path="/gallery"
-        description="Browse Geopacks PET bottle shapes and water and oil packaging photos. Watch the production videos or send a photo reference to our team in Pollachi."
-        image={SITE_URL + photos.find(photo => photo.feature === 'water').src}
+      <Seo title="PET Bottle & Jar Gallery & Packaging Videos" path="/gallery"
+        description="Browse Geopacks PET bottles, jars and water and oil packaging photos. Watch the production videos or send a photo reference to our team in Pollachi."
+        image={SITE_URL + (photos[0]?.src || '/android-chrome-512x512.png')}
         schema={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Gallery', path: '/gallery' }]), gallery]} />
       <PageHero showShapes={false} breadcrumb="Gallery" title="Product gallery"
-        subtitle="Explore our PET bottles up close. Open a photo to ask about a shape, or watch how bottles are formed and filled." />
+        subtitle="Explore our PET bottles and jars up close. Open a photo to ask about a shape, or watch how bottles are formed and filled." />
       <section className="container-x pb-16 pt-9 md:pt-12" aria-labelledby="photos-heading">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <h2 id="photos-heading" className="flex items-center gap-3 text-2xl md:text-3xl">
-            Bottle photos <span className="rounded-full bg-accent/10 px-3 py-1 text-sm tracking-normal text-accent-dark">{photos.length}</span>
+            Product photos <span className="rounded-full bg-accent/10 px-3 py-1 text-sm tracking-normal text-accent-dark">{photos.length}</span>
           </h2>
           <a href="#videos" className="inline-flex items-center gap-2 py-2 text-sm font-bold text-accent-dark">Watch videos <ArrowDown size={16} /></a>
         </div>

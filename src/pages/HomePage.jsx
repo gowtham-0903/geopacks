@@ -31,7 +31,7 @@ const HomePage = () => (
       </div>
       <div className="grid gap-7 md:grid-cols-2">
         <ProcessVideo clip="heroBlowing" title="PET bottle production" />
-        <Link to={'/gallery#' + photo.code} className="group">
+        <Link to="/gallery" className="group">
           <div className="aspect-video overflow-hidden rounded-2xl">
             <img src={photo.thumb} loading="lazy" decoding="async" alt={photo.alt}
               className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />

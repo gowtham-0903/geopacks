@@ -6,7 +6,7 @@ export default function ProcessVideo({ clip, title }) {
   const poster = original.replace('/upload/', '/upload/so_1,w_960,q_auto/').replace('.mp4', '.jpg');
   return (
     <figure>
-      <video controls playsInline muted preload="none" poster={poster} aria-label={title}
+      <video autoPlay loop muted playsInline controls preload="metadata" poster={poster} aria-label={title}
         className="aspect-video w-full rounded-2xl bg-ink-900 object-contain shadow-card">
         <source src={preview} type="video/mp4" />
         <source src={original} type="video/mp4" />

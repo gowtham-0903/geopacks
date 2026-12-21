@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { JSDOM } from 'jsdom';
-import { prepareGallery } from './gallery.mjs';
+import { labelJars, prepareGallery } from './gallery.mjs';
 
 const root = process.cwd();
 const read = name => new JSDOM(fs.readFileSync('dist/' + name + '.html', 'utf8')).window.document;
@@ -14,7 +14,13 @@ const pictures = [...gallery.querySelectorAll('button[aria-haspopup="dialog"]')]
 const schema = [...gallery.querySelectorAll('script[type="application/ld+json"]')]
   .map(tag => JSON.parse(tag.textContent)).find(entry => entry['@type'] === 'ImageGallery');
 assert.equal(pictures.length, schema.image.length);
-assert(pictures.length >= 2);
+assert(pictures.length > 0);
+for (const code of ['GP-C86F74', 'GP-8A8BE5']) assert(!gallery.getElementById(code));
+const round = gallery.getElementById('GP-26B129');
+if (round) assert(round.textContent.includes('Round Bottle Range'));
+const sample = ['before', 'GP-425916', 'middle', 'GP-7D3268', 'after'].map(code => ({ code, id: code }));
+labelJars(sample);
+assert.deepEqual(sample.map(p => p.title), [undefined, 'PET Jars', 'PET Jars', 'PET Jars', undefined]);
 assert.equal(new Set(pictures.map(pic => pic.id)).size, pictures.length);
 for (const [i, button] of pictures.entries()) {
   const image = button.querySelector('img');
@@ -28,7 +34,7 @@ for (const page of ['index', 'gallery', 'about', 'products']) {
   const videos = [...doc.querySelectorAll('main video')];
   assert.equal(videos.length, { index: 1, about: 1, gallery: 2, products: 0 }[page]);
   for (const video of videos) {
-    assert.equal(video.preload, 'none');
+    assert(video.autoplay && video.loop && video.hasAttribute('muted') && video.playsInline);
     assert(video.controls && video.poster && video.querySelectorAll('source').length === 2);
   }
   if (page === 'index' || page === 'gallery') assert(doc.querySelector('svg[viewBox="0 0 460 255"]'));
