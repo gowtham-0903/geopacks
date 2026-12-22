@@ -11,9 +11,9 @@ const approved = 'gallery-approved';
 const formats = /\.(jpe?g|jfif|png|webp|avif|tiff?|gif|heic|heif)$/i;
 const production = [
   ['geo original calco.png', 'Round Bottle Range', 'Four clear round PET bottles in graduated sizes'],
-  ['geo podaran 300 ml.png', '300 ml round bottle', 'Clear 300 ml bottle with a ribbed grip and rounded shoulder'],
+  ['geo podaran 300 ml.png', '300 ml Round Juice Bottle', 'Clear 300 ml round PET juice bottle with a ribbed grip and rounded shoulder'],
   ['geo oil square bottles.png', 'Oil bottle pair', 'Two sizes of clear square PET oil bottles'],
-  ['geo podaran.png', 'Ribbed water bottle', 'Clear PET water bottle with a ribbed shoulder'],
+  ['geo podaran.png', 'Round Juice Bottle', 'Clear round PET juice bottle with a ribbed shoulder'],
   ['geo original square bottles.png', 'Square bottle profiles', 'Two clear square bottles with horizontal grip ribs'],
 ];
 
