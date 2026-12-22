@@ -1,10 +1,14 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import photos from 'virtual:geopacks-photos';
+import ProcessVideo from '../components/ui/ProcessVideo';
 import Seo from '../components/seo/Seo';
 import PageHero from '../components/sections/PageHero';
 import CTASection from '../components/sections/CTASection';
 import { business, organizationSchema } from '../config/site';
 import { breadcrumbSchema } from '../config/schema';
+
+const photo = photos.find(item => item.feature === 'about');
 
 const AboutPage = () => (
   <>
@@ -26,6 +30,22 @@ const AboutPage = () => (
         <p className="mt-4 leading-relaxed">Tell us what goes inside, how you fill it and which cap you use. For a repeat order, a drawing or previous sample helps us match the specification.</p>
         <p className="mt-4 leading-relaxed">If your purchasing team requires a resin declaration, test report or a specific compliance document, include that request in your enquiry. We will confirm what is available for your product before you order.</p>
         <Link to="/services" className="mt-5 inline-flex items-center gap-2 font-bold text-accent-dark">How we handle a new pack <ArrowUpRight size={17} /></Link>
+      </div>
+    </section>
+    <section className="container-x mb-16" aria-labelledby="about-media">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <h2 className="text-3xl" id="about-media">PET packaging in use</h2>
+        <Link className="inline-flex items-center gap-2 font-bold text-accent-dark" to="/gallery">
+          Explore the gallery <ArrowUpRight size={17} />
+        </Link>
+      </div>
+      <div className="grid gap-7 md:grid-cols-2">
+        <figure>
+          <img src={photo.thumb} alt={photo.alt} loading="lazy" decoding="async"
+            className="aspect-video w-full rounded-2xl object-cover" />
+          <figcaption className="mt-3 text-sm font-semibold text-ink-900">Capped PET bottles</figcaption>
+        </figure>
+        <ProcessVideo clip="process" title="Bottles on the filling line" />
       </div>
     </section>
     <section className="container-x mb-16 grid items-center gap-8 md:grid-cols-2">

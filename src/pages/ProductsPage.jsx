@@ -1,3 +1,4 @@
+import { ArrowUpRight, Images } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Seo from '../components/seo/Seo';
 import PageHero from '../components/sections/PageHero';
@@ -22,8 +23,15 @@ export default function ProductsPage() {
         {['Bottles', 'Jars', 'Preforms'].map((label) => (
           <a key={label} href={'#' + label.toLowerCase()} className="btn-ghost !px-3 text-sm">{label}</a>
         ))}
-        <Link to="/pet-caps-closures" className="btn-ghost !px-3 text-sm">Caps and closures</Link>
       </nav>
+      <div className="container-x flex flex-wrap items-center gap-x-6 gap-y-3 pb-10">
+        <Link to="/pet-caps-closures" className="inline-flex items-center gap-2 font-semibold text-accent-dark">
+          Caps and closures guide <ArrowUpRight size={17} aria-hidden="true" />
+        </Link>
+        <Link to="/gallery" className="inline-flex items-center gap-2 font-semibold text-accent-dark">
+          <Images size={17} aria-hidden="true" /> View product gallery
+        </Link>
+      </div>
       <div className="container-x space-y-14 pb-16">
         <section id="bottles"><Specs showNote={false} groups={allGroups.slice(0, 1)} /></section>
         <section id="jars"><Specs showNote={false} groups={allGroups.slice(1, 3)} /></section>

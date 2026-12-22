@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import photos from 'virtual:geopacks-photos';
+import ProcessVideo from '../components/ui/ProcessVideo';
 import Seo from '../components/seo/Seo';
 import Hero from '../components/sections/Hero';
 import ClientMarquee from '../components/sections/ClientMarquee';
@@ -10,6 +12,8 @@ import { organizationSchema } from '../config/site';
 import { faqSchema, websiteSchema } from '../config/schema';
 import { faqs } from '../config/faq';
 
+const photo = photos.find(item => item.feature === 'water');
+
 const HomePage = () => (
   <>
     <Seo
@@ -18,6 +22,26 @@ const HomePage = () => (
       schema={[organizationSchema, websiteSchema, faqSchema(faqs)]}
     />
     <Hero />
+    <section className="container-x pt-14 md:pt-16" aria-labelledby="packaging-media">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h2 id="packaging-media" className="text-3xl">From preform to bottle</h2>
+        <Link to="/gallery" className="inline-flex items-center gap-2 py-2 font-bold text-accent-dark">
+          View gallery <ArrowRight size={18} />
+        </Link>
+      </div>
+      <div className="grid gap-7 md:grid-cols-2">
+        <ProcessVideo clip="heroBlowing" title="PET bottle production" />
+        <Link to="/gallery" className="group">
+          <div className="aspect-video overflow-hidden rounded-2xl">
+            <img src={photo.thumb} loading="lazy" decoding="async" alt={photo.alt}
+              className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
+          </div>
+          <span className="mt-3 flex items-center justify-between text-sm font-semibold text-ink-900">
+            Water bottles <ArrowRight className="text-accent-dark" size={18} />
+          </span>
+        </Link>
+      </div>
+    </section>
     <section className="container-x py-16 md:py-24">
       <p className="kicker">Product catalogue</p>
       <h2 className="mt-3 text-3xl md:text-4xl">What are you packing?</h2>

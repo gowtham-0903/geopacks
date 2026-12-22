@@ -139,3 +139,7 @@
   .specs th[scope="row"] { max-width: 6.25rem; }
   .specs td:last-child { white-space: nowrap; }
 }
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}

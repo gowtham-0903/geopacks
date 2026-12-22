@@ -70,3 +70,18 @@ src/
 *   **Styling**: Tailwind CSS v3
 *   **Animations**: GSAP (GreenSock Animation Platform)
 *   **Icons**: Lucide React
+
+## Product gallery
+
+Use Node.js 22 LTS or a compatible recent version with npm. Run `npm ci`, then `npm run dev` and open `/gallery`. The terminal reports the number of local files it found and the number of distinct gallery photos. Restart Vite after adding or changing photos.
+
+- Place the bottle photos in `stock images/Bottles images`. Subfolders and uppercase extensions work. JPEG, PNG, WebP, AVIF, TIFF, GIF, HEIC and HEIF are supported as still images. Identical files share one photo reference.
+- When previewing from a separate Git worktree with no local bottle folder, the dev server also looks for this folder in the primary checkout of the same repository. Standard builds only read their own checkout.
+- The original product pictures, homepage and About images, and two Cloudinary clips remain available even without the extra folder. Videos autoplay muted and loop with playback controls. The two editorial photos stay on Home and About only.
+- The image originals stay in place. The gallery uses generated WebP previews under `public/pack-gallery/`. Filenames and camera metadata stay off the gallery page. Keep the raw folder and generated cache out of commits.
+
+### After local review
+
+A remote build cannot read an untracked folder on another computer. Run `npm run gallery:export` in the preview checkout to prepare resized copies for publication. Review the WebP files in `gallery-approved/` and remove any you do not want published, including older exports. Add the approved copies and jars.json to the review branch to preserve the local jar labels. The export command does not commit or upload anything. Pull request previews will show these new photos once the approved copies reach the branch.
+
+Run `npm run build`, `npm run check:gallery`, `npm run check:seo` and `npm run check:enquiry` before release.
