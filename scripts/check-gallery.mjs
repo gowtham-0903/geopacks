@@ -15,7 +15,7 @@ const schema = [...gallery.querySelectorAll('script[type="application/ld+json"]'
   .map(tag => JSON.parse(tag.textContent)).find(entry => entry['@type'] === 'ImageGallery');
 assert.equal(pictures.length, schema.image.length);
 assert(pictures.length > 0);
-for (const code of ['GP-C86F74', 'GP-8A8BE5']) assert(!gallery.getElementById(code));
+for (const code of ['GP-C86F74', 'GP-8A8BE5', 'GP-75EBBD', 'GP-5FD2E2']) assert(!gallery.getElementById(code));
 const round = gallery.getElementById('GP-26B129');
 if (round) assert(round.textContent.includes('Round Bottle Range'));
 const sample = ['before', 'GP-425916', 'middle', 'GP-7D3268', 'after'].map(code => ({ code, id: code }));

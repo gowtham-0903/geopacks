@@ -100,6 +100,8 @@ export async function prepareGallery(dev = false) {
     const id = exported ? exported[1] : createHash('sha256').update(data).digest('hex').slice(0, 20);
     if (!title && !file.startsWith(approved + path.sep)) localIds.add(id);
     const code = 'GP-' + id.slice(0, 6).toUpperCase();
+    // Exclude these photos from both local imports and published gallery assets.
+    if (id === '75ebbd9ce34180dee353' || id === '5fd2e21070ac64d2acce') continue;
     const media = await optimise(data, file, id).catch(error => {
       throw new Error('Could not prepare gallery photo ' + file + ' — ' + error.message);
     });
